@@ -1,0 +1,75 @@
+{
+  "id": "language-support.dart",
+  "name": "Dart",
+  "publisher": "Dev. Sourav Chand",
+  "description": "Full Dart & Flutter language server — diagnostics, type-aware completions, signature help, hover docs, inlay hints, go to definition, find references, rename, quick fixes, semantic highlighting, formatting, snippets, and status bar controls.",
+  "version": "1.0.0",
+  "category": "Language Support",
+  "tags": ["dart", "flutter", "lsp", "intellisense", "diagnostics", "inlay-hints", "formatting"],
+  "activates": ["dart"],
+  "icon": "image/icon.png",
+  "iconColor": "#0175C2",
+  "iconLetter": "Da",
+  "main": "dist/main.js",
+  "source": "src/main.js",
+  "readme": "README.md",
+  "license": "LICENSE.txt",
+  "contributes": {
+    "languages": [
+      {
+        "id": "dart",
+        "extensions": [".dart"],
+        "aliases": ["Dart", "dart"]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "dart",
+        "path": "./snippets/dart.json"
+      }
+    ],
+    "commands": [
+      {
+        "id": "dart.lspActions",
+        "title": "Dart: Language Server Controls",
+        "icon": "code"
+      },
+      {
+        "id": "dart.startServer",
+        "title": "Dart: Start Language Server",
+        "icon": "play"
+      },
+      {
+        "id": "dart.stopServer",
+        "title": "Dart: Stop Language Server",
+        "icon": "debug-stop"
+      },
+      {
+        "id": "dart.restartServer",
+        "title": "Dart: Restart Language Server",
+        "icon": "refresh"
+      },
+      {
+        "id": "dart.selectServerMode",
+        "title": "Dart: Switch Server Mode (Web Worker / Terminal)",
+        "icon": "settings"
+      },
+      {
+        "id": "dart.organizeImports",
+        "title": "Dart: Organize Imports",
+        "icon": "list-ordered"
+      },
+      {
+        "id": "dart.formatDocument",
+        "title": "Dart: Format Document",
+        "icon": "symbol-keyword"
+      },
+      {
+        "id": "dart.runFile",
+        "title": "Dart: Run Active File",
+        "icon": "play"
+      }
+    ],
+    "configuration": "settings.json"
+  }
+}

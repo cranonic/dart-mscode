@@ -1,0 +1,113 @@
+{
+  "lsp.dart.enabled": {
+    "title": "Enable Dart Language Features",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable the Dart language server for diagnostics, IntelliSense, navigation, and formatting.",
+    "subCategory": "Dart",
+    "order": 1
+  },
+  "dart.server.mode": {
+    "title": "Dart Language Server Mode",
+    "type": "select",
+    "default": "web-worker",
+    "enum": ["web-worker", "terminal"],
+    "enumDescriptions": [
+      "Built-in Dart Web Worker LSP (works offline in browser and mobile)",
+      "External Dart Analysis Server (dart language-server --lsp) in terminal"
+    ],
+    "description": "Choose between the bundled Dart Web Worker LSP and an external Dart SDK language server.",
+    "subCategory": "Dart > Server",
+    "order": 2
+  },
+  "dart.statusBar.enabled": {
+    "title": "Show LSP Status Bar Item",
+    "type": "boolean",
+    "default": true,
+    "description": "Display the {Dart} language server indicator and Quick Pick trigger in the status bar.",
+    "subCategory": "Dart > Status Bar",
+    "order": 3
+  },
+  "dart.diagnostics.enable": {
+    "title": "Enable Diagnostics",
+    "type": "boolean",
+    "default": true,
+    "description": "Report Dart syntax errors, missing semicolons, delimiter mismatches, and static warnings.",
+    "subCategory": "Dart > Diagnostics",
+    "order": 10
+  },
+  "dart.diagnostics.unusedImports": {
+    "title": "Warn on Unused Imports",
+    "type": "boolean",
+    "default": true,
+    "description": "Highlight unused Dart import directives.",
+    "subCategory": "Dart > Diagnostics",
+    "order": 11
+  },
+  "dart.diagnostics.unusedVariables": {
+    "title": "Warn on Unused Local Variables",
+    "type": "boolean",
+    "default": true,
+    "description": "Highlight local variables that are declared but never referenced.",
+    "subCategory": "Dart > Diagnostics",
+    "order": 12
+  },
+  "dart.diagnostics.missingReturn": {
+    "title": "Warn on Missing Return",
+    "type": "boolean",
+    "default": true,
+    "description": "Report non-void functions that may exit without a return statement.",
+    "subCategory": "Dart > Diagnostics",
+    "order": 13
+  },
+  "dart.completeFunctionCalls": {
+    "title": "Complete Function Calls",
+    "type": "boolean",
+    "default": true,
+    "description": "Insert parentheses and argument placeholders when completing Dart functions and constructors.",
+    "subCategory": "Dart > Suggest",
+    "order": 20
+  },
+  "dart.flutter.suggestWidgets": {
+    "title": "Suggest Flutter Widgets",
+    "type": "boolean",
+    "default": true,
+    "description": "Include Flutter widget classes and build snippets in Dart completions.",
+    "subCategory": "Dart > Suggest",
+    "order": 21
+  },
+  "dart.inlayHints.parameterNames": {
+    "title": "Parameter Name Inlay Hints",
+    "type": "boolean",
+    "default": true,
+    "description": "Show parameter name hints inline at Dart function and constructor call sites.",
+    "subCategory": "Dart > Inlay Hints",
+    "order": 30
+  },
+  "dart.inlayHints.variableTypes": {
+    "title": "Variable Type Inlay Hints",
+    "type": "boolean",
+    "default": true,
+    "description": "Show inferred type hints inline for var and final declarations.",
+    "subCategory": "Dart > Inlay Hints",
+    "order": 31
+  },
+  "dart.format.enable": {
+    "title": "Enable Formatter",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable built-in dart_style inspired document formatting.",
+    "subCategory": "Dart > Format",
+    "order": 40
+  },
+  "dart.format.tabSize": {
+    "title": "Indent Size",
+    "type": "number",
+    "default": 2,
+    "minimum": 2,
+    "maximum": 8,
+    "description": "Number of spaces per indentation level when formatting Dart code.",
+    "subCategory": "Dart > Format",
+    "order": 41
+  }
+}

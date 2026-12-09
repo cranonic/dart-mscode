@@ -1,0 +1,97 @@
+{
+  "Main Function": {
+    "prefix": "main",
+    "body": [
+      "void main(List<String> args) {",
+      "  ${1:// TODO: implement main}",
+      "}"
+    ],
+    "description": "Dart entry point main function"
+  },
+  "Async Main Function": {
+    "prefix": "amain",
+    "body": [
+      "Future<void> main(List<String> args) async {",
+      "  ${1:// TODO: implement async main}",
+      "}"
+    ],
+    "description": "Asynchronous Dart entry point main function"
+  },
+  "Class Definition": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ClassName} {",
+      "  ${2:final String id;}",
+      "",
+      "  const ${1:ClassName}(${3:this.id});",
+      "}"
+    ],
+    "description": "Create a Dart class with a const constructor"
+  },
+  "StatelessWidget": {
+    "prefix": "stless",
+    "body": [
+      "class ${1:MyWidget} extends StatelessWidget {",
+      "  const ${1:MyWidget}({super.key});",
+      "",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return ${2:const Placeholder()};",
+      "  }",
+      "}"
+    ],
+    "description": "Create a Flutter StatelessWidget"
+  },
+  "StatefulWidget": {
+    "prefix": "stful",
+    "body": [
+      "class ${1:MyWidget} extends StatefulWidget {",
+      "  const ${1:MyWidget}({super.key});",
+      "",
+      "  @override",
+      "  State<${1:MyWidget}> createState() => _${1:MyWidget}State();",
+      "}",
+      "",
+      "class _${1:MyWidget}State extends State<${1:MyWidget}> {",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return ${2:const Placeholder()};",
+      "  }",
+      "}"
+    ],
+    "description": "Create a Flutter StatefulWidget with State class"
+  },
+  "Enum Enhanced": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Status} {",
+      "  ${2:pending}('${3:Pending}'),",
+      "  ${4:done}('${5:Done}');",
+      "",
+      "  const ${1:Status}(this.label);",
+      "  final String label;",
+      "}"
+    ],
+    "description": "Enhanced Dart enum with constructor and field"
+  },
+  "Extension Method": {
+    "prefix": "ext",
+    "body": [
+      "extension ${1:StringX} on ${2:String} {",
+      "  ${3:bool get isBlank => trim().isEmpty;}",
+      "}"
+    ],
+    "description": "Create a Dart extension block"
+  },
+  "Try Catch": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "  ${1}",
+      "} on ${2:Exception} catch (e, stackTrace) {",
+      "  ${3:print('Error: \$e\\n\$stackTrace');}",
+      "}"
+    ],
+    "description": "Dart typed try-on-catch block"
+  }
+}
