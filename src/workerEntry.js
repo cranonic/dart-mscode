@@ -1971,7 +1971,7 @@ export function dartLspWorkerMain() {
         return;
       }
 
-      if (method === 'mscode/syncWorkspaceFiles') {
+      if (method === 'mscode/syncFiles' || method === 'mscode/syncWorkspaceFiles') {
         const files = Array.isArray(params?.files) ? params.files : [];
         for (const f of files) {
           if (f && typeof f.uri === 'string' && typeof f.text === 'string') {

@@ -1,6 +1,6 @@
 # Dart Language Support for MS Code
 
-Full-featured Dart & Flutter language server packaged with a built-in Web Worker analyzer and optional external `dart language-server --lsp` terminal support.
+  Dart & Flutter language server via Native Terminal.
 
 ## Features
 

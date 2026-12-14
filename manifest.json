@@ -2,7 +2,7 @@
   "id": "language-support.dart",
   "name": "Dart",
   "publisher": "Dev. Sourav Chand",
-  "description": "Full Dart & Flutter language server — diagnostics, type-aware completions, signature help, hover docs, inlay hints, go to definition, find references, rename, quick fixes, semantic highlighting, formatting, snippets, and status bar controls.",
+  "description": "Dart & Flutter language server — diagnostics, type-aware completions, signature help, hover docs, inlay hints, go to definition, find references, rename, quick fixes, semantic highlighting, formatting, snippets, and status bar controls.",
   "version": "1.0.0",
   "category": "Language Support",
   "tags": ["dart", "flutter", "lsp", "intellisense", "diagnostics", "inlay-hints", "formatting"],

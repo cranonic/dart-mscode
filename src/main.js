@@ -3,15 +3,41 @@ import { DART_WORKER_CODE } from './workerEntry.js';
 
 const DART_LANGS = ['dart'];
 
+const DART_CHECK_CMD =
+  '(command -v dart >/dev/null 2>&1 && dart --version >/dev/null 2>&1) || ' +
+  '(/usr/local/lib/dart-sdk/bin/dart --version >/dev/null 2>&1)';
+
+const DART_POST_INSTALL = [
+  'if (command -v dart >/dev/null 2>&1 && dart --version >/dev/null 2>&1) || ' +
+    '(/usr/local/lib/dart-sdk/bin/dart --version >/dev/null 2>&1); then exit 0; fi; ' +
+    'ARCH="$(uname -m)"; ' +
+    'case "$ARCH" in ' +
+      'aarch64|arm64) DART_ARCH="arm64" ;; ' +
+      'x86_64|amd64) DART_ARCH="x64" ;; ' +
+      'armv7l|armv8l|arm) DART_ARCH="arm" ;; ' +
+      '*) echo "[Dart-ext] Unsupported CPU architecture: $ARCH" >&2; exit 1 ;; ' +
+    'esac; ' +
+    'echo "[Dart-ext] Installing Dart SDK (linux-$DART_ARCH)…"; ' +
+    'mkdir -p /usr/local/lib /usr/local/bin && ' +
+    'curl -fsSL -o /tmp/dartsdk.zip "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/sdk/dartsdk-linux-${DART_ARCH}-release.zip" && ' +
+    'rm -rf /usr/local/lib/dart-sdk && ' +
+    'unzip -q -o /tmp/dartsdk.zip -d /usr/local/lib && ' +
+    'rm -f /tmp/dartsdk.zip && ' +
+    'ln -sf /usr/local/lib/dart-sdk/bin/dart /usr/local/bin/dart && ' +
+    'ln -sf /usr/local/lib/dart-sdk/bin/dartaotruntime /usr/local/bin/dartaotruntime && ' +
+    '/usr/local/lib/dart-sdk/bin/dart --version',
+];
+
 export function buildServerConfig() {
   return {
     packages: ['dart'],
-    prootPackages: ['dart-sdk'],
-    checkCmd: 'command -v dart >/dev/null 2>&1',
-    serverCmd: 'dart language-server --lsp',
+    prootPackages: ['curl', 'unzip', 'ca-certificates', 'gcompat', 'libstdc++'],
+    postInstall: [...DART_POST_INSTALL],
+    checkCmd: DART_CHECK_CMD,
+    serverCmd: 'sh -c \'DART_BIN="$(command -v dart || echo /usr/local/lib/dart-sdk/bin/dart)"; exec "$DART_BIN" language-server --lsp\'',
     workerCode: DART_WORKER_CODE,
     serverModeSetting: 'dart.server.mode',
-    defaultMode: 'web-worker',
+    defaultMode: 'terminal',
     resolveOptions: (settings) => {
       const s = settings || {};
       return {
@@ -28,6 +54,21 @@ export function buildServerConfig() {
         codeActions: true,
         foldingRange: true,
         tabSize: s['dart.format.tabSize'] ?? 2,
+        initializationOptions: {
+          onlyAnalyzeProjectsWithOpenFiles: false,
+          closingLabels: true,
+          outline: true,
+          flutterOutline: true,
+        },
+        dart: {
+          lineLength: 80,
+          completeFunctionCalls: s['dart.completeFunctionCalls'] !== false,
+          showTodos: true,
+          inlayHints: {
+            parameterNames: { enabled: s['dart.inlayHints.parameterNames'] !== false ? 'all' : 'none' },
+            variableTypes: { enabled: s['dart.inlayHints.variableTypes'] !== false },
+          },
+        },
       };
     },
   };
